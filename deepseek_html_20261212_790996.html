@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nirpalsinh Solanki — Data Analyst</title>
+<meta name="description" content="Data Analyst working with SQL, Power BI, Python and Excel. Dashboards, data modeling and exploratory analysis.">
+<style>
+  :root{
+    --bg:#0a0f1a; --surface:#111a2b; --border:#1e293b;
+    --text:#e6edf7; --muted:#94a3b8;
+    --accent:#38bdf8; --accent2:#22d3ee;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text); line-height:1.65;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:10;background:rgba(10,15,26,.85);
+      backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;
+            height:60px;gap:16px}
+  .brand{font-weight:700;letter-spacing:-.01em}
+  .brand span{color:var(--accent)}
+  .navlinks{display:flex;gap:22px;font-size:.9rem}
+  .navlinks a{color:var(--muted)}
+  .navlinks a:hover{color:var(--text);text-decoration:none}
+
+  /* HERO */
+  header.hero{padding:90px 0 70px;position:relative;overflow:hidden}
+  header.hero::before{
+    content:"";position:absolute;top:-200px;left:50%;transform:translateX(-50%);
+    width:700px;height:500px;
+    background:radial-gradient(circle,rgba(56,189,248,.16),transparent 70%);
+    pointer-events:none;
+  }
+  .eyebrow{color:var(--accent);font-size:.8rem;font-weight:600;
+           letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+  h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.1;
+     letter-spacing:-.03em;font-weight:800}
+  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));
+           -webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);font-size:1.1rem;max-width:620px;margin-top:20px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+  .btn{display:inline-block;padding:11px 22px;border-radius:8px;
+       font-weight:600;font-size:.92rem;transition:.18s}
+  .btn-primary{background:var(--accent);color:#04121f}
+  .btn-primary:hover{background:var(--accent2);text-decoration:none}
+  .btn-ghost{border:1px solid var(--border);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--accent);text-decoration:none}
+
+  /* SECTIONS */
+  section{padding:64px 0;border-top:1px solid var(--border)}
+  .sec-label{font-size:.75rem;font-weight:700;letter-spacing:.16em;
+             text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  h2{font-size:1.75rem;letter-spacing:-.02em;font-weight:700;margin-bottom:32px}
+
+  /* PROJECTS */
+  .project{background:var(--surface);border:1px solid var(--border);
+           border-radius:14px;padding:28px;margin-bottom:22px;
+           transition:.2s}
+  .project:hover{border-color:#334866;transform:translateY(-2px)}
+  .project h3{font-size:1.2rem;letter-spacing:-.01em;margin-bottom:6px}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .tag{font-size:.72rem;font-weight:600;padding:3px 10px;border-radius:20px;
+       background:rgba(56,189,248,.1);color:var(--accent);
+       border:1px solid rgba(56,189,248,.22)}
+  .row{display:grid;grid-template-columns:110px 1fr;gap:14px;
+       padding:11px 0;border-top:1px solid rgba(30,41,59,.7);
+       font-size:.94rem}
+  .row dt{color:var(--muted);font-size:.76rem;font-weight:700;
+          letter-spacing:.08em;text-transform:uppercase;padding-top:4px}
+  .row dd{color:#cbd5e1}
+  .row dd strong{color:var(--text);font-weight:600}
+  .plink{display:inline-block;margin-top:16px;font-size:.88rem;font-weight:600}
+
+  /* SKILLS */
+  .skillgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+             gap:18px}
+  .skillcard{background:var(--surface);border:1px solid var(--border);
+             border-radius:12px;padding:20px}
+  .skillcard h4{font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;
+                color:var(--accent);margin-bottom:12px;font-weight:700}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-size:.8rem;padding:4px 10px;border-radius:6px;
+        background:#16202f;border:1px solid var(--border);color:#cbd5e1}
+
+  /* ABOUT + EDUCATION */
+  .about{color:#cbd5e1;max-width:680px;font-size:1.02rem}
+  .edu{display:flex;justify-content:space-between;gap:20px;
+       padding:16px 0;border-bottom:1px solid var(--border);flex-wrap:wrap}
+  .edu:last-child{border-bottom:none}
+  .edu .deg{font-weight:600}
+  .edu .inst{color:var(--muted);font-size:.9rem}
+  .edu .when{color:var(--muted);font-size:.85rem;white-space:nowrap}
+
+  /* CONTACT */
+  #contact{text-align:center;padding:80px 0}
+  #contact p{color:var(--muted);max-width:520px;margin:14px auto 0}
+  .contactlinks{display:flex;gap:14px;justify-content:center;
+                flex-wrap:wrap;margin-top:30px}
+  footer{border-top:1px solid var(--border);padding:26px 0;
+         color:var(--muted);font-size:.83rem;text-align:center}
+
+  @media(max-width:600px){
+    .navlinks{display:none}
+    .row{grid-template-columns:1fr;gap:4px}
+    .row dt{padding-top:8px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">Nirpalsinh<span>.</span></div>
+    <div class="navlinks">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Data Analyst</p>
+    <h1>Turning messy data into<br><span class="grad">decisions people can act on.</span></h1>
+    <p class="lead">
+      I build interactive Power BI dashboards, model relational databases in MySQL,
+      and run exploratory analysis in Python. Three end-to-end projects shipped —
+      from raw tables to ranked, filterable insight.
+    </p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#work">View projects</a>
+      <a class="btn btn-ghost" href="https://github.com/nirpalsolanki3473-arch" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-ghost" href="mailto:Nirpalsolanki3473@gmail.com">Email me</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ WORK ============ -->
+<section id="work">
+  <div class="wrap">
+    <p class="sec-label">Selected work</p>
+    <h2>Projects</h2>
+
+    <!-- PROJECT 1 -->
+    <article class="project">
+      <h3>HR Analytics Dashboard</h3>
+      <div class="tags">
+        <span class="tag">Power BI</span>
+        <span class="tag">DAX</span>
+        <span class="tag">Star-schema modeling</span>
+      </div>
+      <dl>
+        <div class="row">
+          <dt>Problem</dt>
+          <dd>Workforce data was split across eight separate tables — headcount, exits,
+          performance, pay and training — with no single view for HR to spot attrition
+          or compensation trends.</dd>
+        </div>
+        <div class="row">
+          <dt>Built</dt>
+          <dd>A <strong>three-page interactive dashboard</strong> (Overview, Attrition,
+          Compensation) on a documented <strong>star schema across 8 tables</strong>
+          — EmployeeMaster, EngagementSurvey, Performance, Recruitment, Training,
+          DimDate, Measures and Metric.</dd>
+        </div>
+        <div class="row">
+          <dt>Analysis</dt>
+          <dd>Authored and documented <strong>26 DAX measures</strong> covering headcount,
+          attrition rate, average salary, average tenure, high-performer percentage
+          and total training cost — reusable across every visual via the Measures table.</dd>
+        </div>
+        <div class="row">
+          <dt>Outcome</dt>
+          <dd>Users can slice by year, department, career level and salary band, and
+          switch metrics on the fly with a dynamic selector — so a single report answers
+          headcount, diversity, performance and training-investment questions.</dd>
+        </div>
+      </dl>
+      <a class="plink" href="https://github.com/nirpalsolanki3473-arch" target="_blank" rel="noopener">View project →</a>
+    </article>
+
+    <!-- PROJECT 2 -->
+    <article class="project">
+      <h3>E-Commerce Customer, Sales &amp; Employee Analysis</h3>
+      <div class="tags">
+        <span class="tag">MySQL</span>
+        <span class="tag">Window functions</span>
+        <span class="tag">Relational design</span>
+      </div>
+      <dl>
+        <div class="row">
+          <dt>Problem</dt>
+          <dd>Revenue, order value and pay questions all lived in separate tables
+          (customers, orders, employees) with no joins defined between them.</dd>
+        </div>
+        <div class="row">
+          <dt>Built</dt>
+          <dd>A relational MySQL database and a query layer using
+          <strong>INNER, LEFT and RIGHT joins</strong>, a UNION-based full outer join,
+          subqueries, and aggregate functions with GROUP BY / HAVING.</dd>
+        </div>
+        <div class="row">
+          <dt>Analysis</dt>
+          <dd>Applied <strong>window functions</strong> — <code>SUM() OVER()</code> and
+          <code>RANK()</code> — to rank orders and running totals, and CASE expressions
+          to bucket order values and employee salary bands. Cleaned text and computed
+          date differences with date and string functions.</dd>
+        </div>
+        <div class="row">
+          <dt>Outcome</dt>
+          <dd>Delivered the core business metrics: <strong>₹68,000 total sales revenue</strong>,
+          <strong>₹4,533.33 average order value</strong> and
+          <strong>₹46,200 average employee salary</strong>, each traceable to a single
+          documented query.</dd>
+        </div>
+      </dl>
+      <a class="plink" href="https://github.com/nirpalsolanki3473-arch" target="_blank" rel="noopener">View project →</a>
+    </article>
+
+    <!-- PROJECT 3 -->
+    <article class="project">
+      <h3>Titanic Dataset Analysis &amp; Visualization</h3>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">Pandas</span>
+        <span class="tag">Matplotlib</span>
+        <span class="tag">Seaborn</span>
+      </div>
+      <dl>
+        <div class="row">
+          <dt>Problem</dt>
+          <dd>The 891-record training set was incomplete and inconsistent —
+          <strong>177 missing Age values, 687 missing Cabin values, 2 missing Embarked values</strong>
+          — plus duplicate rows and mixed dtypes, making any survival analysis unreliable.</dd>
+        </div>
+        <div class="row">
+          <dt>Built</dt>
+          <dd>A repeatable cleaning pipeline in Jupyter Notebook: mean imputation for Age,
+          <code>"unknown"</code> for missing categoricals, duplicate removal, dtype and
+          structure inspection, and a merge of the 418-record test set with the
+          gender-submission file — with missing-value checks re-run after every step.</dd>
+        </div>
+        <div class="row">
+          <dt>Analysis</dt>
+          <dd>Explored survival patterns by sex, passenger class and embarkation port,
+          then visualized age and fare distributions, the age-versus-fare relationship,
+          and a numerical correlation matrix.</dd>
+        </div>
+        <div class="row">
+          <dt>Outcome</dt>
+          <dd>Quantified how strongly sex and class drove survival, and produced a clean,
+          documented dataset that later modeling work can build on directly.</dd>
+        </div>
+      </dl>
+      <a class="plink" href="https://github.com/nirpalsolanki3473-arch" target="_blank" rel="noopener">View project →</a>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills">
+  <div class="wrap">
+    <p class="sec-label">Toolkit</p>
+    <h2>Skills</h2>
+    <div class="skillgrid">
+
+      <div class="skillcard">
+        <h4>SQL &amp; Databases</h4>
+        <div class="chips">
+          <span class="chip">MySQL</span>
+          <span class="chip">MySQL Workbench</span>
+          <span class="chip">Joins</span>
+          <span class="chip">Subqueries</span>
+          <span class="chip">Window functions</span>
+          <span class="chip">GROUP BY / HAVING</span>
+          <span class="chip">CASE</span>
+          <span class="chip">Date &amp; string functions</span>
+        </div>
+      </div>
+
+      <div class="skillcard">
+        <h4>Business Intelligence</h4>
+        <div class="chips">
+          <span class="chip">Power BI</span>
+          <span class="chip">DAX measures</span>
+          <span class="chip">Calculated columns</span>
+          <span class="chip">Star schema</span>
+          <span class="chip">KPI cards</span>
+          <span class="chip">Slicers</span>
+          <span class="chip">Interactive reports</span>
+        </div>
+      </div>
+
+      <div class="skillcard">
+        <h4>Python &amp; Analysis</h4>
+        <div class="chips">
+          <span class="chip">Python</span>
+          <span class="chip">Pandas</span>
+          <span class="chip">NumPy</span>
+          <span class="chip">Matplotlib</span>
+          <span class="chip">Seaborn</span>
+          <span class="chip">Jupyter</span>
+          <span class="chip">Data cleaning</span>
+          <span class="chip">EDA</span>
+        </div>
+      </div>
+
+      <div class="skillcard">
+        <h4>Excel &amp; Tools</h4>
+        <div class="chips">
+          <span class="chip">Pivot Tables</span>
+          <span class="chip">XLOOKUP / VLOOKUP</span>
+          <span class="chip">Charts</span>
+          <span class="chip">Formulas</span>
+          <span class="chip">Git</span>
+          <span class="chip">GitHub</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="wrap">
+    <p class="sec-label">About</p>
+    <h2>How I work</h2>
+    <p class="about">
+      I'm a data analyst who starts with the question, not the tool. In practice that means
+      modeling the data properly before building anything on top of it — a documented star
+      schema and reusable DAX measures in Power BI, a normalized schema and traceable queries
+      in MySQL, a repeatable cleaning pipeline in Pandas.
+    </p>
+    <p class="about" style="margin-top:16px">
+      I document as I go: every table, measure and cleaning decision is written down, so the
+      analysis can be checked and handed over. If a number appears in a report, I can show the
+      query or measure behind it.
+    </p>
+
+    <h2 style="margin-top:56px">Education</h2>
+    <div class="edu">
+      <div>
+        <div class="deg">B.Sc. — Bachelor of Science</div>
+        <div class="inst">GVM Science College, Vanta Vachhoda, Shahera · Shri Govind Guru University</div>
+      </div>
+      <div class="when">Expected 2028</div>
+    </div>
+    <div class="edu">
+      <div>
+        <div class="deg">Higher Secondary (Class 12) — PCM</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap">
+    <p class="sec-label">Contact</p>
+    <h2>Open to Data Analyst roles</h2>
+    <p>Looking for an entry-level analyst who ships complete, documented work?
+       The fastest way to reach me is email.</p>
+    <div class="contactlinks">
+      <a class="btn btn-primary" href="mailto:Nirpalsolanki3473@gmail.com">Nirpalsolanki3473@gmail.com</a>
+      <a class="btn btn-ghost" href="https://github.com/nirpalsolanki3473-arch" target="_blank" rel="noopener">github.com/nirpalsolanki3473-arch</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> Nirpalsinh Solanki · Built with SQL, Power BI and Python</div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
