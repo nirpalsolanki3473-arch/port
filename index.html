@@ -140,6 +140,16 @@ summary{cursor:pointer;font-weight:700;color:var(--accent);padding:.3rem 0}
  #top .visual-chart{height:145px}
 }
 
+
+/* Hero: single-column intro after removing the side illustration */
+#top .hero-layout{display:block;max-width:1100px;margin:0}
+#top .hero-copy{max-width:900px}
+#top .hero-copy h1{white-space:nowrap;font-size:clamp(2.5rem,8vw,7rem);letter-spacing:-.05em;line-height:1.08}
+#top .hero-copy h1 .w{display:inline-block;white-space:nowrap}
+#top .hero-copy h1 .w+.w{margin-left:.16em}
+#top .hero-copy .role{max-width:42ch}
+@media(max-width:480px){#top .hero-copy h1{font-size:clamp(2rem,8.4vw,2.8rem)}}
+
 </style>
 </head>
 <body>
@@ -155,13 +165,7 @@ summary{cursor:pointer;font-weight:700;color:var(--accent);padding:.3rem 0}
       <div class="btns"><a class="btn main" href="#projects">Explore my projects</a><a class="btn" href="Nirpalsinh_Solanki_Resume.pdf" download>Download resume ↓</a><a class="btn" href="https://github.com/nirpalsinh-solanki-arch" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://www.linkedin.com/in/nirpal-solanki-a90973395/" target="_blank" rel="noopener">LinkedIn</a></div>
       <p class="hint" style="margin-top:2rem">Open to entry-level data analyst opportunities. Scroll down to watch the data grow.</p>
     </div>
-    <div class="hero-visual pop" aria-label="Analytics toolkit illustration">
-      <div class="visual-top"><span class="live-dot"></span> ANALYTICS TOOLKIT <span class="visual-tag">01 / 04</span></div>
-      <div class="visual-heading">From raw data<br><em>to clear insights.</em></div>
-      <div class="visual-chart" aria-hidden="true"><div class="chart-grid"><i></i><i></i><i></i><i></i></div><div class="chart-bars"><span style="--h:38%"></span><span style="--h:62%"></span><span style="--h:48%"></span><span style="--h:82%"></span><span style="--h:68%"></span><span style="--h:94%"></span><span style="--h:76%"></span><span style="--h:100%"></span></div><div class="chart-foot"><span>Explore</span><span>Analyze</span><span>Communicate</span></div></div>
-      <div class="toolkit-grid"><div><b>SQL</b><span>Query &amp; explore</span></div><div><b>Python</b><span>Clean &amp; analyze</span></div><div><b>Power BI</b><span>Model &amp; visualize</span></div><div><b>Excel</b><span>Summarize &amp; report</span></div></div>
-      <div class="visual-bottom"><span>CURIOUS BY DATA</span><span>BUILT TO FIND THE STORY ↗</span></div>
-    </div>
+
   </div>
 </section>
 <section id="about">
